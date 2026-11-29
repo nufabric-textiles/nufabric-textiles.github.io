@@ -935,6 +935,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .ft-t b{overflow-wrap:anywhere}
 @media (max-width:759px){.ft-t small{white-space:normal}}
 main,.view,.prods,.prod,.cat-head,.facts,.p-head,.p-opts{min-width:0;max-width:100%}
+
+/* ---- phone: the longer story text no longer sits under the SINCE 1990 stamp ---- */
+@media (max-width:759px){.story-t{padding-top:108px}}
+
+/* ---- Chinese story heading breaks only at the comma, never mid-word ---- */
+html[lang=zh-Hans] .story-t h2{word-break:keep-all}
 </style>
 </head>
 <body>
@@ -995,8 +1001,8 @@ var L = {
  nav_cat:['Catalogue','Katalog','产品目录'], nav_order:['How to order','Cara tempah','订购方式'], nav_visit:['Visit us','Lokasi kami','联系与到访'],
  d_cat:['Catalogue','Katalog','目录'], d_order:['Order','Tempah','订购'], d_visit:['Visit','Lokasi','到访'],
  story_h:['Our story','Kisah kami','我们的故事'],
- sv1_h:['A small family fabric house.','Sebuah perniagaan kain keluarga yang kecil.','一家小小的家族布行。'],
- sv1_p:['Established in Cheras in 2010. We sell fabric. Call or WhatsApp us to order.','Ditubuhkan di Cheras pada 2010. Kami menjual kain. Hubungi atau WhatsApp kami untuk membuat pesanan.','2010 年创立于蕉赖。我们卖布料，欢迎来电或 WhatsApp 下单。'],
+ sv1_h:['Polyester fabrics since 1990.','Kain poliester sejak 1990.','自 1990 年，专注涤纶面料。'],
+ sv1_p:['In the industry since 1990, we are now one of the leading manufacturers and wholesalers of polyester fabrics in the country. Our specialised in-house products are polyester interlock (JC), PQ, double PQ and Lacoste fabrics, in a wide range of colours, weights and measurements.','Dalam industri ini sejak 1990, kami kini merupakan salah satu pengeluar dan pemborong utama kain poliester di negara ini. Produk khusus keluaran kami sendiri ialah kain poliester interlock (JC), PQ, double PQ dan Lacoste, dalam pelbagai warna, berat dan ukuran.','自 1990 年投身布料行业，我们如今已是国内领先的涤纶面料制造商与批发商之一。我们自家专营的产品包括涤纶 interlock（JC）、PQ、double PQ 及 Lacoste 面料，颜色、克重与规格多样。'],
  st_call:['Call us','Telefon kami','致电'], st_wa:['WhatsApp us','WhatsApp kami','WhatsApp 联系'],
  sv2_h:['Good cloth, honestly sold.','Kain yang baik, dijual dengan jujur.','好布料，实在卖。'],
  sv2_p:['Nufabric is a small family business in Cheras. Since 2010 we have kept the same two fabrics on our shelves. Nothing fancy, just cloth we know well.','Nufabric ialah perniagaan keluarga kecil di Cheras. Sejak 2010 kami menyimpan dua jenis kain yang sama di rak kami. Tiada yang mewah, cuma kain yang kami benar-benar kenali.','Nufabric 是蕉赖的一家家族小店。自 2010 年起，货架上始终是同样的两款面料。不花哨，只卖我们最熟悉的布。'],
@@ -1448,7 +1454,7 @@ function mountStages(){
 }
 function storyHTML(){return '<section class="story st" style="--i:0"><div class="shots" aria-hidden="true">'+
      '<div class="shot"></div><div class="shot"></div><div class="shot"></div>'+
-     '</div><div class="est" aria-hidden="true"><span>EST.</span><b>2010</b></div><div class="story-t"><p class="story-k">'+t('story_h')+'</p><h2>'+t('sv'+S.story+'_h')+'</h2><p class="story-p">'+t('sv'+S.story+'_p')+'</p><div class="story-cta"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa(t('m_gen'))+'">'+WAI+t('st_wa')+'</a><a class="btn btn-call" href="tel:+60197338888"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>'+t('st_call')+'</a></div></div></section>';}
+     '</div><div class="est" aria-hidden="true"><span>SINCE</span><b>1990</b></div><div class="story-t"><p class="story-k">'+t('story_h')+'</p><h2>'+t('sv'+S.story+'_h')+'</h2><p class="story-p">'+t('sv'+S.story+'_p')+'</p><div class="story-cta"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa(t('m_gen'))+'">'+WAI+t('st_wa')+'</a><a class="btn btn-call" href="tel:+60197338888"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>'+t('st_call')+'</a></div></div></section>';}
 var CAM='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>';
 function slidesHTML(NSL){var h='<span class="bc-slides" aria-hidden="true" data-i="0">',d='<span class="bc-dots" aria-hidden="true">';
   for(var i=1;i<=NSL;i++){h+='<span class="bc-slide s'+i+(i===1?' on':'')+'"></span>';d+='<i'+(i===1?' class="on"':'')+'></i>';}
