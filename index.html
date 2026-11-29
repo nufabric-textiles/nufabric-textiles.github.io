@@ -1105,6 +1105,59 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
 @keyframes waHop{0%,84%,100%{transform:translateY(0)}88%{transform:translateY(-12px)}92%{transform:translateY(0)}95%{transform:translateY(-5px)}98%{transform:translateY(0)}}
 @keyframes waRing{0%,84%{opacity:0;transform:scale(1)}88%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
 @media (prefers-reduced-motion:reduce){.wa-fab-b,.wa-fab-b::before{animation:none!important}}
+
+/* ===== How to order: chat helper + Good to know ===== */
+.hc{display:grid;gap:26px;margin-top:48px}
+@media (min-width:1000px){.hc{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:end}}
+.hc h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,32px);line-height:1.15;color:var(--brand);margin:0}
+.hc-chat{margin-top:16px;display:flex;flex-direction:column;height:560px;border-radius:22px;overflow:hidden;background:#EFE6D2;border:1px solid var(--line);box-shadow:0 18px 40px rgba(60,48,20,.12)}
+@media (max-width:759px){.hc-chat{height:540px}}
+.hc-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--brand);color:#fff}
+.hc-av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#F6F1E2;color:var(--brand);font:800 14px var(--display);flex:none}
+.hc-bar b{display:block;font-size:15.5px}.hc-bar small{display:block;font-size:12.5px;opacity:.82}
+.hc-body{flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;background-image:radial-gradient(rgba(122,92,18,.07) 1px,transparent 1.2px);background-size:14px 14px}
+.hc-foot{padding:12px 14px 14px;background:#FFFDF7;border-top:1px solid var(--line);max-height:46%;overflow-y:auto}
+.hc-b{max-width:86%;padding:10px 13px;border-radius:15px;font-size:15.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06);white-space:pre-line}
+.hc-us{align-self:flex-start;background:#FFFDF7;border-top-left-radius:4px}
+.hc-me{align-self:flex-end;background:#DCF4E3;border-top-right-radius:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hc-msg{display:block;max-width:92%}
+.hc-dim{opacity:.75}
+.hc-chg{border:0;background:none;color:var(--brand);font:700 13px var(--body);text-decoration:underline;cursor:pointer;padding:2px}
+.hc-dot{display:inline-block;width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.hc-dots{align-self:flex-start;display:flex;gap:4px;padding:13px 15px;border-radius:15px;background:#FFFDF7}
+.hc-dots i{width:7px;height:7px;border-radius:50%;background:#8a8f84;animation:hcBlink 1s infinite}.hc-dots i:nth-child(2){animation-delay:.15s}.hc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes hcBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.hc-pop{animation:hcPop .35s cubic-bezier(.3,1.4,.5,1) both}@keyframes hcPop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.hc-pop,.hc-dots i{animation:none}}
+.hc-lbl{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--brass)}
+.hc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hc-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font:700 14.5px var(--body);cursor:pointer;text-align:left}
+.hc-chip small{font-weight:400;opacity:.8;font-size:12.5px}.hc-chip small::before{content:"· "}
+.hc-chip:hover{background:var(--tint)}
+.hc-skip{border-style:dashed;border-color:#8a8f84;color:#5b6157}
+.hc-send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:#25D366;color:#06361C;font:800 17px var(--body);text-decoration:none;box-shadow:0 10px 20px rgba(37,211,102,.3)}
+.hc-send svg{width:22px;height:22px;fill:currentColor}
+.hc-again{display:block;margin:6px auto 0;border:0;background:none;color:var(--brand);font:700 14px var(--body);text-decoration:underline;cursor:pointer;min-height:40px}
+.hk{display:grid;gap:10px}
+.hk h3{margin:0 0 4px;font-family:var(--display);font-weight:800;font-size:21px;color:var(--brand)}
+.hk-r{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:linear-gradient(170deg,#FFFFFF,#F8F3E6);border:1px solid var(--line);box-shadow:0 6px 16px rgba(60,48,20,.06);font-size:14.5px;line-height:1.4;color:var(--muted)}
+.hk-r b{display:block;color:var(--brand);font-size:15.5px;margin-bottom:1px}
+.hk-i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--brand);color:#F4E3B0;flex:none}
+.hk-i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:760px) and (max-width:999px){.hk{grid-template-columns:1fr 1fr}.hk h3{grid-column:1/-1}}
+
+/* ===== pop-up helper ===== */
+.hcp{position:fixed;right:26px;bottom:104px;z-index:61;width:min(390px,calc(100vw - 52px));height:min(620px,calc(100vh - 140px));transform-origin:100% 100%;animation:hcpIn .32s cubic-bezier(.3,1.3,.5,1) both}
+.hcp[hidden]{display:none}
+@keyframes hcpIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){.hcp{animation:none}}
+.hcp .hc-chat{margin:0;height:100%;box-shadow:0 26px 60px rgba(20,40,28,.32)}
+.hcp-x{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.hcp-x:hover{background:rgba(255,255,255,.24)}
+.hcp-skip{display:block;padding:11px 14px;text-align:center;background:#F4EEDC;border-top:1px solid var(--line);color:var(--brand);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.wa-fab.open .wa-fab-b{animation:none}
+.wa-fab.open .wa-fab-l{opacity:0!important}
+@media (max-width:759px){.hcp{display:none!important}}
 </style>
 </head>
 <body>
@@ -1126,6 +1179,7 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
   </div>
   <a class="btn btn-wa top-wa" id="topWa" target="_blank" rel="noopener" href="https://wa.me/60197338888" aria-label="WhatsApp"><svg class="wa-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp</a>
 </div></header>
+<div class="hcp" id="hcPop" role="dialog" aria-modal="false" aria-labelledby="hcPopT" hidden><div class="hc-chat"><div class="hc-bar"><span class="hc-av">nf</span><span><b id="hcPopT">Nufabric helper</b><small id="hcPopS"></small></span><button type="button" class="hcp-x" id="hcPopX" aria-label="Close">×</button></div><div class="hc-body" aria-live="polite"></div><div class="hc-foot"></div><a class="hcp-skip" id="hcPopSkip" target="_blank" rel="noopener" href="https://wa.me/60197338888">Skip, go straight to WhatsApp</a></div></div>
 <a class="wa-fab" id="waFab" target="_blank" rel="noopener" href="https://wa.me/60197338888" aria-label="WhatsApp"><span class="wa-fab-l" id="waFabL">Chat with us on WhatsApp</span><span class="wa-fab-b"><svg class="wa-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span></a>
 
 
@@ -1280,7 +1334,7 @@ var L = {
  ho_send:['Send on WhatsApp','Hantar di WhatsApp','通过 WhatsApp 发送'],
  ho_send_s:['Opens WhatsApp with this message. Nothing is sent until you tap send.','WhatsApp akan dibuka dengan mesej ini. Tiada apa dihantar sehingga anda tekan hantar.','将打开 WhatsApp 并带上此讯息。点击发送前不会发出。'],
  ho_k1:['Minimum order','Tempahan minimum','最低订购'], ho_k1s:['100 m per fabric, per colour (West Malaysia)','100 m setiap kain, setiap warna (Semenanjung)','西马每款每色 100 米'],
- ho_k2:['East Malaysia','Malaysia Timur','东马'], ho_k2s:["WhatsApp us and we'll arrange it",'WhatsApp kami untuk aturkan','WhatsApp 我们安排'],
+ ho_k2:["East Malaysia & overseas","Malaysia Timur & luar negara","东马及海外"], ho_k2s:["WhatsApp us and we'll arrange it",'WhatsApp kami untuk aturkan','WhatsApp 我们安排'],
  ho_k3:['Samples','Sampel','样品'], ho_k3s:['Paid samples before you commit','Sampel berbayar sebelum anda membuat keputusan','可先购买样品'],
  ho_k4:['Bulk orders','Tempahan pukal','大批量订购'], ho_k4s:['Ask us for a better price','Tanya kami harga lebih baik','可议价'],
  ho_ready:['Ready to order?','Sedia untuk tempah?','准备好订购了吗？'],
@@ -1298,6 +1352,50 @@ var L = {
  waze_s:['Waze','Waze','Waze'],
  maps_s:['Google Maps','Google Maps','Google 地图'],
  fab_l:['Chat with us on WhatsApp','Sembang dengan kami di WhatsApp','WhatsApp 和我们聊聊'],
+ hc_sub:["Answer a few quick questions and we'll write the WhatsApp message for you.","Jawab beberapa soalan ringkas dan kami akan tulis mesej WhatsApp untuk anda.","回答几个简单问题，我们帮你写好 WhatsApp 信息。"],
+ hc_bot:["Nufabric helper","Pembantu Nufabric","Nufabric 小助手"],
+ hc_bot_s:["Nothing is sent until you tap Send","Tiada apa dihantar sehingga anda tekan Hantar","点击发送前不会发出任何信息"],
+ hc_qf:["Hi there! 👋 I'll help you write your message to Nufabric. Which fabric are you interested in?","Hai! 👋 Saya akan bantu anda menulis mesej kepada Nufabric. Kain apa yang anda minati?","你好！👋 我来帮你写给 Nufabric 的信息。你想了解哪款布料？"],
+ hc_jc:["smooth, for jerseys","licin, untuk jersi","顺滑，适合球衣"],
+ hc_pq:["textured, for polo shirts","bertekstur, untuk baju polo","有纹理，适合 Polo 衫"],
+ hc_sp:["sold by the kilo","dijual mengikut kilo","按公斤销售"],
+ hc_qc:["Great choice! Any colour in mind? Here are some we have in stock right now:","Pilihan yang bagus! Ada warna dalam fikiran? Ini antara warna yang ada dalam stok sekarang:","好选择！有想要的颜色吗？以下是目前有现货的颜色："],
+ hc_other:["Another colour","Warna lain","其他颜色"],
+ hc_qm:["How many metres would you like? Our minimum is 100 m per colour in West Malaysia.","Berapa meter yang anda mahu? Minimum 100 m setiap warna di Semenanjung.","需要多少米？西马每色最低订购 100 米。"],
+ hc_qm2:["About how many metres do you need?","Lebih kurang berapa meter yang anda perlukan?","大约需要多少米？"],
+ hc_qk:["About how many kilos do you need?","Lebih kurang berapa kilo yang anda perlukan?","大约需要多少公斤？"],
+ hc_qd:["Where should we deliver it?","Ke mana kami perlu hantar?","要送到哪里？"],
+ hc_dw:["West Malaysia","Semenanjung Malaysia","西马"],
+ hc_dw_s:["by Lalamove","melalui Lalamove","Lalamove 配送"],
+ hc_de:["East Malaysia","Malaysia Timur","东马"],
+ hc_do:["Overseas","Luar negara","海外"],
+ hc_arr:["we'll arrange it","kami akan aturkan","我们来安排"],
+ hc_dp:["Self pick-up","Ambil sendiri","自取"],
+ hc_dp_s:["our Cheras shop","kedai kami di Cheras","蕉赖门市"],
+ hc_skip:["Not sure yet","Belum pasti","还不确定"],
+ hc_chg:["Change","Tukar","修改"],
+ hc_tap:["Tap an answer, or Not sure yet","Pilih jawapan, atau Belum pasti","点选答案，或选“还不确定”"],
+ hc_done:["All done! Here's your message. Tap Send on WhatsApp and our team will reply to you there.","Siap! Ini mesej anda. Tekan Hantar di WhatsApp dan pasukan kami akan membalas di sana.","完成！这是你的信息。点击“在 WhatsApp 发送”，我们会在 WhatsApp 回复你。"],
+ hc_send:["Send on WhatsApp","Hantar di WhatsApp","在 WhatsApp 发送"],
+ hc_again:["Start over","Mula semula","重新开始"],
+ mc_ask:["Can I ask about {f}?","Boleh saya bertanya tentang {f}?","想咨询 {f}："],
+ mc_col:["Colour","Warna","颜色"],
+ mc_qty:["Quantity","Kuantiti","数量"],
+ mc_del:["Delivery","Penghantaran","配送"],
+ mc_ns:["not sure yet","belum pasti","还不确定"],
+ mc_kg:["about {n} kg","lebih kurang {n} kg","约 {n} 公斤"],
+ mc_other:["another colour (I'll describe it)","warna lain (saya akan terangkan)","其他颜色（我会再说明）"],
+ mc_thx:["Thank you!","Terima kasih!","谢谢！"],
+ mc_sp:["Could you share the colours and price? Thank you!","Boleh kongsikan warna dan harga? Terima kasih!","可以告诉我颜色和价格吗？谢谢！"],
+ mc_gen:["I'd like to ask about your fabrics.","Saya ingin bertanya tentang kain anda.","我想咨询你们的布料。"],
+ mc_more:["Could you tell me more? Thank you!","Boleh beritahu lebih lanjut? Terima kasih!","可以多介绍一下吗？谢谢！"],
+ mc_dw:["West Malaysia","Semenanjung Malaysia","西马"],
+ mc_de:["East Malaysia","Malaysia Timur","东马"],
+ mc_do:["Overseas","Luar negara","海外"],
+ mc_dp:["Self pick-up at your Cheras shop","Ambil sendiri di kedai Cheras","到蕉赖门市自取"],
+ hk_h:["Good to know","Perlu tahu","温馨提示"],
+ hcp_skip:['Know what you need? Skip and open WhatsApp','Sudah tahu apa yang anda perlukan? Terus ke WhatsApp','已经知道要什么？直接打开 WhatsApp'],
+ hcp_close:['Close','Tutup','关闭'],
  m_gen:["I'd like to ask about your fabrics.",'Saya ingin bertanya tentang kain anda.','我想咨询布料。'],
  m_fab:["I'm interested in {f}, {c}. Quantity: ___ metres.",'Saya berminat dengan {f}, {c}. Kuantiti: ___ meter.','我对 {f}（{c}）感兴趣。数量：___ 米。'],
  m_order:["I'd like to place an order. Fabric: ___ Colour: ___ Metres: ___ Deliver to: ___",'Saya ingin membuat tempahan. Kain: ___ Warna: ___ Meter: ___ Hantar ke: ___','我想下单。布料：___ 颜色：___ 米数：___ 送货地点：___']
@@ -1698,6 +1796,83 @@ function hoMsg(){
 }
 function hoBtn(k,v,on,b,s){return '<button type="button" class="ho-o'+(on?' on':'')+'" data-ho="'+k+'" data-v="'+v+'" aria-pressed="'+(on?'true':'false')+'"><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>';}
 function hoField(lab,inner,extra){return '<div class="ho-f"><div class="ho-lab"><span>'+lab+'</span>'+(extra||'')+'</div>'+inner+'</div>';}
+
+/* ---------- How to order: chat helper (one question at a time, every question can be skipped) ---------- */
+var HC={o:{},step:0},HC_T=[];
+function hcStop(){HC_T.forEach(clearTimeout);HC_T=[];}
+function hcFabName(f){return f==='sp'?'Single PQ (lacoste)':FAB[f].name;}
+function hcCols(f){return FAB[f].cols.filter(function(x){return x[2]==='av'&&x[4];}).slice().sort(function(a,b){return (b[7]||0)-(a[7]||0);}).slice(0,12);}
+var HC_STEPS=[
+ {k:'f',ask:function(){return t('hc_qf');},opts:function(){return [['jc',FAB.jc.name,t('hc_jc')],['pq',FAB.pq.name,t('hc_pq')],['sp',t('lac_h'),t('hc_sp')]];}},
+ {k:'c',skip:function(o){return o.f==='sp'||o.f==='skip';},ask:function(){return t('hc_qc');},sw:true},
+ {k:'q',ask:function(o){return o.f==='sp'?t('hc_qk'):o.f==='skip'?t('hc_qm2'):t('hc_qm');},opts:function(o){return o.f==='sp'?[[10,'10 kg'],[25,'25 kg'],[50,'50 kg'],[100,'100 kg']]:[[100,'100 m'],[200,'200 m'],[500,'500 m'],[1000,'1,000 m']];}},
+ {k:'d',ask:function(){return t('hc_qd');},opts:function(){return [['w',t('hc_dw'),t('hc_dw_s')],['e',t('hc_de'),t('hc_arr')],['o',t('hc_do'),t('hc_arr')],['p',t('hc_dp'),t('hc_dp_s')]];}}
+];
+function hcColText(o){var c=o.c;if(c==='other')return t('mc_other');var x=FAB[o.f].cols.filter(function(y){return y[0]===c;})[0];return x?x[0]+' '+tn(x[4]):c;}
+function hcMsg(o){
+  var zh=S.lang==='zh',sep=zh?'：':': ',ns=t('mc_ns'),L=[];
+  if(!o.f||o.f==='skip'){L.push(t('mc_gen'));if(o.q&&o.q!=='skip')L.push('• '+t('mc_qty')+sep+o.q+' m');if(o.d&&o.d!=='skip')L.push('• '+t('mc_del')+sep+t('mc_d'+o.d));L.push(t('mc_more'));return L.join('\n');}
+  L.push(t('mc_ask',{f:hcFabName(o.f)}));
+  if(o.f!=='sp')L.push('• '+t('mc_col')+sep+(o.c&&o.c!=='skip'?hcColText(o):ns));
+  L.push('• '+t('mc_qty')+sep+(o.q&&o.q!=='skip'?(o.f==='sp'?t('mc_kg',{n:o.q}):o.q+' m'):ns));
+  L.push('• '+t('mc_del')+sep+(o.d&&o.d!=='skip'?t('mc_d'+o.d):ns));
+  L.push(o.f==='sp'?t('mc_sp'):t('mc_thx'));
+  return L.join('\n');
+}
+function hcAnswerLabel(st,v){
+  if(v==='skip')return '<span class="hc-dim">'+t('hc_skip')+'</span>';
+  if(st.k==='c'){if(v==='other')return hoEsc(t('hc_other'));var x=FAB[HC.o.f].cols.filter(function(y){return y[0]===v;})[0];return '<i class="hc-dot" style="background:'+x[3]+'"></i>'+hoEsc(x[0]+' '+tn(x[4]));}
+  var op=st.opts(HC.o).filter(function(x){return String(x[0])===String(v);})[0];return hoEsc(op?op[1]:v);
+}
+function hcRender(){hcStop();var anim=HC.anim;HC.anim=false;$$('.hc-chat').forEach(function(root){hcRenderInto(root,anim);});}
+function hcRenderInto(root,anim){
+  var body=root.querySelector('.hc-body'),foot=root.querySelector('.hc-foot');if(!body)return;body.innerHTML='';foot.innerHTML='';
+  var i=0;
+  function bot(txt,a){body.insertAdjacentHTML('beforeend','<div class="hc-b hc-us'+(a?' hc-pop':'')+'">'+hoEsc(txt)+'</div>');}
+  function next(){
+    while(i<HC_STEPS.length&&HC_STEPS[i].skip&&HC_STEPS[i].skip(HC.o))i++;
+    if(i>=HC_STEPS.length){hcDone(root);return;}
+    var st=HC_STEPS[i];
+    if(HC.o[st.k]!==undefined&&i<HC.step){bot(st.ask(HC.o),false);body.insertAdjacentHTML('beforeend','<div class="hc-b hc-me">'+hcAnswerLabel(st,HC.o[st.k])+'<button type="button" class="hc-chg" data-hc="back" data-v="'+i+'">'+t('hc_chg')+'</button></div>');i++;next();return;}
+    HC.step=i;
+    var show=function(){var d=body.querySelector('.hc-dots');if(d)d.remove();bot(st.ask(HC.o),anim);hcOpts(root,st);body.scrollTop=1e5;};
+    if(RM||!anim){show();}else{body.insertAdjacentHTML('beforeend','<div class="hc-dots hc-pop"><i></i><i></i><i></i></div>');body.scrollTop=1e5;HC_T.push(setTimeout(show,600));}
+  }
+  next();
+}
+function hcOpts(root,st){
+  var h='<p class="hc-lbl">'+t('hc_tap')+'</p><div class="hc-chips">';
+  if(st.sw)h+=hcCols(HC.o.f).map(function(x){return '<button type="button" class="hc-chip" data-hc="a" data-v="'+x[0]+'"><i class="hc-dot" style="background:'+x[3]+'"></i>'+hoEsc(x[0]+' '+tn(x[4]))+'</button>';}).join('')+'<button type="button" class="hc-chip" data-hc="a" data-v="other">'+t('hc_other')+'</button>';
+  else h+=st.opts(HC.o).map(function(x){return '<button type="button" class="hc-chip" data-hc="a" data-v="'+x[0]+'">'+hoEsc(x[1])+(x[2]?'<small>'+hoEsc(x[2])+'</small>':'')+'</button>';}).join('');
+  h+='<button type="button" class="hc-chip hc-skip" data-hc="a" data-v="skip">'+t('hc_skip')+'</button></div>';
+  root.querySelector('.hc-foot').innerHTML=h;
+}
+function hcDone(root){
+  var m=hcMsg(HC.o),body=root.querySelector('.hc-body');
+  body.insertAdjacentHTML('beforeend','<div class="hc-b hc-us hc-pop">'+hoEsc(t('hc_done'))+'</div><div class="hc-b hc-me hc-msg hc-pop">'+hoEsc(t('m_hi')+'\n'+m)+'</div>');
+  root.querySelector('.hc-foot').innerHTML='<a class="hc-send" target="_blank" rel="noopener" href="'+wa(m)+'">'+WAI+t('hc_send')+'</a><button type="button" class="hc-again" data-hc="again">'+t('hc_again')+'</button>';
+  body.scrollTop=1e5;
+}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-hc]');if(!a)return;
+  var k=a.getAttribute('data-hc'),v=a.getAttribute('data-v');
+  if(k==='again'){HC.o={};HC.step=0;HC.anim=true;hcRender();return;}
+  if(k==='back'){var i=+v;HC_STEPS.slice(i).forEach(function(s){delete HC.o[s.k];});HC.step=i;HC.anim=false;hcRender();return;}
+  if(k==='a'){var st=HC_STEPS[HC.step];if(!st)return;
+    HC.o[st.k]=(st.k==='q'&&v!=='skip')?+v:v;
+    if(st.k==='f'){delete HC.o.c;delete HC.o.q;}
+    HC.step=HC_STEPS.indexOf(st)+1;HC.anim=true;hcRender();}
+});
+
+/* pop-up helper from the floating WhatsApp button (PC) */
+function hcPop(open){var p=$('#hcPop'),f=$('#waFab');if(!p)return;if(open===undefined)open=p.hidden;p.hidden=!open;f.classList.toggle('open',open);f.setAttribute('aria-expanded',open);
+  if(open){if(HC.step===0&&!HC.o.f)HC.anim=true;hcRender();setTimeout(function(){var c=p.querySelector('.hc-chip,.hc-send');if(c)try{c.focus({preventScroll:true});}catch(_){}},RM?0:700);}else{try{f.focus({preventScroll:true});}catch(_){}}}
+document.addEventListener('click',function(e){
+  var fab=e.target.closest&&e.target.closest('#waFab');if(fab&&matchMedia('(min-width:760px)').matches){e.preventDefault();hcPop();return;}
+  if(e.target.closest&&e.target.closest('#hcPopX')){hcPop(false);return;}
+  var p=$('#hcPop');if(p&&!p.hidden&&!e.target.closest('#hcPop')&&!e.target.closest('[data-hc]')&&!e.target.closest('#langSeg'))hcPop(false);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=$('#hcPop');if(p&&!p.hidden)hcPop(false);}});
+
 function hoForm(){
   hoInit();var F=FAB[HO.f],h='';
   h+='<div class="ho-mode" role="group">'+['order','ask'].map(function(m){var on=HO.mode===m;return '<button type="button" data-ho="mode" data-v="'+m+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+t('ho_m_'+m)+'</button>';}).join('')+'</div>';
@@ -1750,14 +1925,17 @@ function renderOrder(){
     '<div class="ho-m me"><span class="ho-n">3</span><span class="ho-rc"><i>QR</i><span><b>DuitNow QR</b><small>'+t('ho_c3')+'</small></span></span><time>10:31</time></div>'+
     '<div class="ho-m us"><span class="ho-n">4</span>'+t('ho_c4')+'<time>11:02</time></div></div></div></div>';
   var steps=[1,2,3,4].map(function(n){return '<li class="ho-st"><div class="ho-pic">'+ill[n-1]+'</div><span class="ho-num">'+n+'</span><h3>'+t('s'+n)+'</h3><p>'+t('s'+n+'_t')+'</p></li>';}).join('');
-  var know=[1,2,3,4].map(function(n){return '<div class="ho-k"><i>'+['100m','EM','✂','RM'][n-1]+'</i><span><b>'+t('ho_k'+n)+'</b>'+t('ho_k'+n+'s')+'</span></div>';}).join('');
+  var KI=['<svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6.5 7v4M10 7v3M13.5 7v4M17 7v3"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>','<svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.4 20 17M8.2 15.6 20 7"/></svg>','<svg viewBox="0 0 24 24"><ellipse cx="7" cy="16" rx="3" ry="4.5"/><ellipse cx="14" cy="12" rx="3" ry="4.5"/><path d="M7 11.5h7M7 20.5h7"/><path d="M14 7.5h4.5a3 4.5 0 0 1 0 9H14"/></svg>'];
+  var know=[1,2,3,4].map(function(n){return '<div class="hk-r"><span class="hk-i" aria-hidden="true">'+KI[n-1]+'</span><span><b>'+t('ho_k'+n)+'</b>'+t('ho_k'+n+'s')+'</span></div>';}).join('');
   $('#v-order').innerHTML=
    '<section class="ho-hero"><div class="st" style="--i:0"><h1>'+t('ho_h')+'</h1><p class="ho-lede">'+t('ho_lede')+'</p>'+hoBig()+
      '<p class="ho-hrs"><span class="ho-dot'+(o?'':' shut')+'"></span><span><b>'+t(o?'open_now':'is_closed')+'</b> · '+t('h_main')+'</span></p></div>'+chat+'</section>'+
    '<section class="ho-sec st" style="--i:3"><h2>'+t('ho_how')+'</h2><p class="ho-sub">'+t('ho_how_s')+'</p><ol class="ho-trail">'+HO_THREAD+steps+'</ol></section>'+
-   '<details class="ho-help st" style="--i:4"'+(wide?' open':'')+'><summary><span class="ho-pen" aria-hidden="true">✎</span><span><b>'+t('ho_help')+'</b><span>'+t('ho_help_s')+'</span></span><span class="ho-chev" aria-hidden="true"></span></summary><div class="ho-body" id="hoBody">'+hoForm()+'</div></details>'+
-   '<div class="ho-know st" style="--i:5">'+know+'</div>'+
+   '<section class="hc st" style="--i:4"><div class="hc-main"><h2>'+t('ho_help')+'</h2><p class="ho-sub">'+t('hc_sub')+'</p>'+
+     '<div class="hc-chat"><div class="hc-bar"><span class="hc-av">nf</span><span><b>'+t('hc_bot')+'</b><small>'+t('hc_bot_s')+'</small></span></div><div class="hc-body" aria-live="polite"></div><div class="hc-foot"></div></div></div>'+
+     '<aside class="hk"><h3>'+t('hk_h')+'</h3>'+know+'</aside></section>'+
    '<section class="ho-band st" style="--i:6"><div><h2>'+t('ho_ready')+'</h2><p>'+t('h_main')+'</p></div>'+hoBig()+'</section>';
+  hcRender();
 }
 
 /* ---------- visit ---------- */
@@ -1790,7 +1968,7 @@ function applyLayout(){
 function renderChrome(){
   markStory();
   $$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'));});
-  $('#topWa').href=wa(t('m_gen'));$('#waFab').href=wa(t('m_gen'));$('#waFabL').textContent=t('fab_l');$('#dockWa').href=wa(t('m_gen'));
+  $('#topWa').href=wa(t('m_gen'));$('#waFab').href=wa(t('m_gen'));$('#waFabL').textContent=t('fab_l');$('#hcPopT').textContent=t('hc_bot');$('#hcPopS').textContent=t('hc_bot_s');$('#hcPopSkip').innerHTML=t('hcp_skip')+' <span aria-hidden="true">→</span>';$('#hcPopSkip').href=wa(t('m_gen'));$('#hcPopX').setAttribute('aria-label',t('hcp_close'));if(!$('#hcPop').hidden)hcRender();$('#dockWa').href=wa(t('m_gen'));
   $('#foot').innerHTML='<b>Nufabric Textiles Sdn. Bhd. (886231-W)</b><span>'+ADDR+'</span><span>'+t('hours_short')+'</span><span>+60 19-733 8888</span><span>nufabric.textiles@gmail.com</span>';
 }
 
