@@ -1027,6 +1027,55 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
   .ho-hero{grid-template-columns:minmax(0,760px) 340px;justify-content:center;column-gap:clamp(48px,5vw,88px)}
   .ho-phone{margin:0}
 }
+
+/* ===== Single PQ tab ===== */
+@media (min-width:760px){.fnav{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.86fr)!important}}
+@media (max-width:759px){.ftab-lac{grid-column:1/-1;min-height:64px!important}}
+.ftab-lac{text-decoration:none}
+.fan-lac .strip{transform:rotate(calc(var(--i)*17deg));border-radius:7px 7px 2px 2px}
+.ftab-lac:hover .fan-lac .strip{transform:rotate(calc(var(--i)*22deg))}
+.kgtag{position:absolute;right:-6px;bottom:-4px;z-index:2;display:grid;place-items:center;min-width:24px;height:18px;padding:0 4px;border-radius:5px;background:#C9A64B;color:#3B2C08;font:700 10.5px/1 var(--body);box-shadow:0 1px 3px rgba(0,0,0,.25);border:1px solid #7A5C12}
+.ftab-lac .ft-t small{white-space:normal}
+.lac-wa{color:var(--wa);font-weight:700}
+/* ===== Custom colour link ===== */
+.cu-link{display:flex;align-items:center;gap:9px;margin:10px 0 4px;padding:8px 2px;color:var(--brand);font-size:14.5px;font-weight:600;line-height:1.4;text-decoration:underline;text-decoration-color:rgba(30,91,56,.35);text-underline-offset:3px}
+.cu-link:hover{text-decoration-color:var(--brand)}
+.cu-link svg{flex:none;transition:transform .25s var(--spring)}
+.cu-link:hover svg{transform:translateX(3px)}
+.cu-link .cu-w{width:18px;height:18px}
+/* ===== Visit: map buttons inside the glass card ===== */
+.vis-cap{flex-direction:column;align-items:stretch;gap:12px}
+.vis-cap-r{display:flex;gap:10px;align-items:flex-start}
+.vis-cap .vis-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vis-cap .vis-go .btn{min-height:44px;font-size:14.5px;border-radius:8px}
+@media (max-width:420px){.vis-cap .vis-go .btn{font-size:13.5px;padding:0 8px;gap:6px}}
+/* ===== Home on PC: Our story fills the left half; Fabric catalogue big on the top right; How to order and Visit us below it ===== */
+@media (min-width:1000px) and (min-height:600px){
+  #v-home:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:minmax(0,1fr)!important;column-gap:22px}
+  #v-home .story{grid-column:1;grid-row:1;align-items:stretch;min-height:100%}
+  #v-home .story-t{display:flex!important;flex-direction:column;justify-content:center;max-width:none!important;width:100%;padding:40px 44px 44px!important}
+  #v-home .story h2{font-size:clamp(30px,min(2.9vw,5.4vh),46px);line-height:1.1;margin:0;padding:0}
+  #v-home .story-p{margin:16px 0 0!important;padding:0!important;border:0!important;max-width:none!important;font-size:clamp(15px,min(1.12vw,2.2vh),17.5px);line-height:1.62}
+  #v-home .story-cta{margin-top:24px}
+  #v-home .story::before{background:linear-gradient(180deg,rgba(20,30,18,.88) 0%,rgba(22,32,20,.8) 60%,rgba(24,34,20,.6) 100%)!important}
+  #v-home .est{display:grid!important;width:74px;height:74px;bottom:24px;right:24px;left:auto;top:auto}
+  #v-home .home-cards{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)!important;gap:18px;min-height:0}
+  #v-home .home-cards .c1{grid-column:1/3;grid-row:1}
+  #v-home .home-cards .c2{grid-column:1;grid-row:2}
+  #v-home .home-cards .c3{grid-column:2;grid-row:2}
+  #v-home .home-cards .c2 h2,#v-home .home-cards .c3 h2{font-size:clamp(20px,min(1.8vw,3.4vh),26px)}
+  #v-home .home-cards .c2 p,#v-home .home-cards .c3 p{font-size:14px;line-height:1.4}
+}
+
+@media (min-width:760px){
+  .fnav{gap:14px!important}
+  .fnav .ftab{padding:12px 14px 12px 10px;gap:12px}
+  .fnav .ft-t small{white-space:normal}
+}
+@media (min-width:1000px) and (min-height:600px){
+  #v-home .home-cards .c2 .bc-dots{display:none}
+  #v-home .home-cards .c2 h2,#v-home .home-cards .c3 h2{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -1213,6 +1262,10 @@ var L = {
  lac_p:['No catalogue or price list yet. WhatsApp or call us for colours and prices.','Belum ada katalog atau senarai harga. WhatsApp atau telefon kami untuk warna dan harga.','暂无目录及价目表，颜色与价格请 WhatsApp 或致电咨询。'],
  m_lac:["I'd like to know more about single PQ (lacoste), sold by the kilo: colours, price and availability.",'Saya ingin tahu lebih lanjut tentang single PQ (lacoste) yang dijual mengikut kilo: warna, harga dan stok.','我想了解按公斤销售的 single PQ（lacoste）：颜色、价格与现货。'],
  cu_btn:['Custom colour','Warna khas','定制颜色'],
+ lac_more:['WhatsApp for more','WhatsApp untuk maklumat','WhatsApp 了解更多'],
+ cu_link:['Looking for another colour? We can custom-make any colour and specification to suit your needs.','Mencari warna lain? Kami boleh hasilkan sebarang warna dan spesifikasi mengikut keperluan anda.','找不到想要的颜色？任何颜色与规格，我们都可按您的需求定制。'],
+ waze_s:['Waze','Waze','Waze'],
+ maps_s:['Google Maps','Google Maps','Google 地图'],
  m_gen:["I'd like to ask about your fabrics.",'Saya ingin bertanya tentang kain anda.','我想咨询布料。'],
  m_fab:["I'm interested in {f}, {c}. Quantity: ___ metres.",'Saya berminat dengan {f}, {c}. Kuantiti: ___ meter.','我对 {f}（{c}）感兴趣。数量：___ 米。'],
  m_order:["I'd like to place an order. Fabric: ___ Colour: ___ Metres: ___ Deliver to: ___",'Saya ingin membuat tempahan. Kain: ___ Warna: ___ Meter: ___ Hantar ke: ___','我想下单。布料：___ 颜色：___ 米数：___ 送货地点：___']
@@ -1295,7 +1348,7 @@ function colsHTML(f){
   var soonOpen=S.soonOpen[f]||c.st==='soon';
   var cue=later.length&&!soonOpen?'<div class="cue-wrap"><button type="button" class="more-cue" data-act="morecue" data-f="'+f+'"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'+t('soon_h',{n:later.length})+'</button></div>':'';
   var soon=later.length?cue+'<details class="soon" data-f="'+f+'"'+(soonOpen?' open':'')+'><summary>'+t('soon_h',{n:later.length})+'<span class="soon-sub">'+t('soon_sub')+'</span></summary><p>'+t('soon_p')+' <a target="_blank" rel="noopener" href="'+wa(t('m_more',{f:fullName(f)}))+'">'+t('soon_link')+'</a></p><div class="cols">'+grouped(later)+'</div></details>':'';
-  return '<div class="col-head"><h3 class="klabel">'+t('colours')+'</h3><div class="ch-r"><a class="btn btn-cu" target="_blank" rel="noopener" href="'+wa(t('m_custom'))+'" title="'+t('cu_p')+'"><span class="cu-w" aria-hidden="true"></span>'+t('cu_btn')+'</a><a class="btn btn-dl" href="'+(f==='jc'?'Nufabric-Interlock-JC-Catalogue.pdf':'Nufabric-Double-PQ-Catalogue.pdf')+'" download target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>'+t('dl_cat')+'</a></div></div><div class="cols">'+grouped(main)+'</div>'+soon+'<p class="p-stock s-'+c.st+'" aria-live="polite"><i class="sdot"></i><span style="color:var(--text)">'+colLabel(f)+'</span><b>'+t('st_'+c.st)+'</b>'+(c.rank?'<span class="bestseller'+(c.rank===2?' rec':'')+'">'+rankIcon(c.rank)+t(rankKey(c.rank))+'</span>':'')+'</p>'+
+  return '<div class="col-head"><h3 class="klabel">'+t('colours')+'</h3><div class="ch-r"><a class="btn btn-dl" href="'+(f==='jc'?'Nufabric-Interlock-JC-Catalogue.pdf':'Nufabric-Double-PQ-Catalogue.pdf')+'" download target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>'+t('dl_cat')+'</a></div></div><a class="cu-link" target="_blank" rel="noopener" href="'+wa(t('m_custom'))+'"><span class="cu-w" aria-hidden="true"></span><span>'+t('cu_link')+'</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><div class="cols">'+grouped(main)+'</div>'+soon+'<p class="p-stock s-'+c.st+'" aria-live="polite"><i class="sdot"></i><span style="color:var(--text)">'+colLabel(f)+'</span><b>'+t('st_'+c.st)+'</b>'+(c.rank?'<span class="bestseller'+(c.rank===2?' rec':'')+'">'+rankIcon(c.rank)+t(rankKey(c.rank))+'</span>':'')+'</p>'+
    '';
 }
 var SUN='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"></circle><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>';
@@ -1460,7 +1513,8 @@ function navHTML(){
   function meta(f){var F=FAB[f];return t('n_cols',{n:F.cols.length})+' · '+(f==='jc'?F.opts.map(function(o){return o.g;}).join(' / ')+' g/m':F.opts.map(function(o){return o.w+'″';}).join(' · '));}
   return tab('jc',fanHTML('jc')+'<span class="ft-t"><b>'+FAB.jc.name+'</b><small>'+meta('jc')+'</small></span>')+
     tab('pq',fanHTML('pq')+'<span class="ft-t"><b>'+FAB.pq.name+'</b><small>'+meta('pq')+'</small></span>')+
-    tab('both','<span class="fan fan-both" aria-hidden="true"><i class="strip tex-jc" style="--c:#0B6B3A;--i:-1"></i><i class="strip tex-pq" style="--c:#12329A;--i:1"></i></span><span class="ft-t"><b>'+t('nav_both')+'</b><small><span class="sbs-w">'+t('side_by_side')+'</span><span class="sbs-n">'+t('stacked')+'</span></small></span>');
+    tab('both','<span class="fan fan-both" aria-hidden="true"><i class="strip tex-jc" style="--c:#0B6B3A;--i:-1"></i><i class="strip tex-pq" style="--c:#12329A;--i:1"></i></span><span class="ft-t"><b>'+t('nav_both')+'</b><small><span class="sbs-w">'+t('side_by_side')+'</span><span class="sbs-n">'+t('stacked')+'</span></small></span>')+
+    '<a class="ftab ftab-lac" target="_blank" rel="noopener" href="'+wa(t('m_lac'))+'"><span class="fan fan-lac" aria-hidden="true">'+['#F4F0E6','#1C2D4B','#C8102E','#F2C230','#1E6B45'].map(function(c,i){return '<i class="strip tex-pq" style="--c:'+c+';--i:'+(i-2)+'"></i>';}).join('')+'<b class="kgtag">kg</b></span><span class="ft-t"><b>'+t('lac_h')+'</b><small><span class="lac-wa">'+t('lac_more')+'</span></small></span></a>';
 }
 function navSync(){var cur=isWide()?(S.solo||'both'):S.fabric;$$('.ftab').forEach(function(b){var on=b.getAttribute('data-k')===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
 addEventListener('resize',navSync);
@@ -1584,7 +1638,6 @@ function renderCatalogue(){
    '</dl></div>'+
    '<nav class="cat-bar fnav st" style="--i:1" aria-label="'+t('view_lbl')+'">'+navHTML()+'</nav>'+
 
-   '<aside class="lac st" style="--i:2"><span class="lac-ic" aria-hidden="true">'+LACI+'</span><div class="lac-t"><h2>'+t('lac_h')+' <span class="lac-tag">'+t('lac_tag')+'</span></h2><p>'+t('lac_p')+'</p></div><div class="lac-acts"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa(t('m_lac'))+'">'+WAI+t('st_wa')+'</a><a class="btn btn-call" href="tel:+60197338888"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>'+t('st_call')+'</a></div></aside>'+
    '<div class="prods st" id="prods" style="--i:2">'+prodHTML('jc')+prodHTML('pq')+'</div>'+
    '<p class="fine st" style="--i:3;margin-top:14px">'+t('sample_note')+'</p>'+
    (S.layout===3?'<div class="end-cards st" style="--i:4"><span class="klabel">'+t('next_h')+'</span><div class="bigcards">'+bigCard('order','ord','c2','ph_ord')+bigCard('visit','vis','c3','ph_vis')+'</div></div>':'');
@@ -1687,10 +1740,9 @@ function renderVisit(){
   var ic=function(p){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
   var PIN='<svg class="vis-pin" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"></path><circle cx="12" cy="10" r="2.6" fill="#fff"></circle></svg>';
   $('#v-visit').innerHTML='<h1 class="st" style="--i:0">'+t('visit_h')+'</h1><div class="vis">'+
-   '<figure class="vis-photo st" style="--i:1"><figcaption class="vis-cap">'+PIN+'<span><b>Nufabric Textiles Sdn. Bhd.</b><span>'+ADDR+'</span></span></figcaption></figure>'+
+   '<figure class="vis-photo st" style="--i:1"><figcaption class="vis-cap"><div class="vis-cap-r">'+PIN+'<span><b>Nufabric Textiles Sdn. Bhd.</b><span>'+ADDR+'</span></span></div>'+'<div class="vis-go"><a class="btn btn-waze" target="_blank" rel="noopener" href="'+WZ+'">'+ic('<path d="M21 3L3 10.5l7.2 2.3L12.5 20z"/>')+t('waze_s')+'</a><a class="btn btn-gm" target="_blank" rel="noopener" href="'+MAPS+'">'+ic('<path d="M12 21s6.5-5.8 6.5-11a6.5 6.5 0 1 0-13 0c0 5.2 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>')+t('maps_s')+'</a></div>'+'</figcaption></figure>'+
    '<div class="vis-info">'+
     '<div class="vis-card vis-hrs st" style="--i:2"><span class="vis-ic">'+ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')+'</span><div><h2>'+t('h_main').replace(/,\s*|，/,'<br>')+' <span class="badge'+(o?'':' shut')+'">'+t(o?'open_now':'is_closed')+'</span></h2><p>'+(o?t(klNow().day===6?'closes_sat':'closes')+' ':'')+t('h_sub')+'</p><div class="week" aria-hidden="true">'+week+'</div></div></div>'+
-    '<div class="vis-go st" style="--i:3"><a class="btn btn-waze" target="_blank" rel="noopener" href="'+WZ+'">'+ic('<path d="M21 3L3 10.5l7.2 2.3L12.5 20z"/>')+t('waze')+'</a><a class="btn btn-gm" target="_blank" rel="noopener" href="'+MAPS+'">'+ic('<path d="M12 21s6.5-5.8 6.5-11a6.5 6.5 0 1 0-13 0c0 5.2 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>')+t('maps')+'</a></div>'+
     '<dl class="vis-card vis-contact st" style="--i:4">'+
      '<div><dt>'+t('phone_t')+'</dt><dd><a href="tel:+60197338888">+60 19-733 8888</a></dd><span class="vis-acts"><a class="mini mini-wa" target="_blank" rel="noopener" href="'+wa(t('m_gen'))+'">'+WAI+'WhatsApp</a><a class="mini mini-call" href="tel:+60197338888">'+ic('<path d="M6.6 3.5h3l1.4 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>')+t('st_call')+'</a></span></div>'+
      '<div><dt>'+t('email_t')+'</dt><dd><a href="mailto:nufabric.textiles@gmail.com">nufabric.textiles@gmail.com</a></dd></div>'+
