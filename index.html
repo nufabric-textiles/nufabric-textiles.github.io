@@ -1187,6 +1187,18 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
 .hk-band .ho-ic{width:40px;height:40px}
 @media (max-width:420px){.hk-band .ho-big{grid-template-columns:1fr}}
 .hc .hk-band h2{color:#fff!important}
+
+/* ===== tighter right column: narrower glass cards and a compact, centred Ready to order ===== */
+@media (min-width:1000px){.hc-grid{grid-template-columns:400px minmax(0,440px)!important;justify-content:center;gap:56px!important}}
+.hk{max-width:440px;width:100%;justify-self:center}
+.hk-r{padding:11px 14px;gap:12px;font-size:14px}
+.hk-r b{font-size:15px}
+.hk-i{width:40px;height:40px;border-radius:12px}.hk-i svg{width:21px;height:21px}
+.hk-band{text-align:center;justify-items:center;padding:20px 18px 18px!important}
+.hk-band .ho-big{grid-template-columns:auto auto!important;justify-content:center;gap:10px}
+.hk-band .ho-bb{min-height:58px;padding:9px 18px 9px 10px;justify-content:center;text-align:left}
+.hk-band .ho-bb b{font-size:17px}
+@media (max-width:420px){.hk-band .ho-big{grid-template-columns:1fr!important;width:100%}}
 </style>
 </head>
 <body>
