@@ -1158,6 +1158,17 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
 .wa-fab.open .wa-fab-b{animation:none}
 .wa-fab.open .wa-fab-l{opacity:0!important}
 @media (max-width:759px){.hcp{display:none!important}}
+
+/* ===== helper inside a phone, like the sample ===== */
+.hc{display:block}
+.hc-grid{display:grid;gap:28px;margin-top:22px}
+@media (min-width:1000px){.hc-grid{grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:center;max-width:1000px}}
+.hc-phone{width:100%;max-width:400px;justify-self:center;padding:10px;border-radius:38px;background:#16241B;box-shadow:0 30px 60px rgba(30,42,34,.28),inset 0 0 0 2px #2c3d31}
+.hc-phone .hc-chat,.hcp .hc-chat{margin:0;border:0;border-radius:28px;box-shadow:none;height:640px}
+@media (max-width:759px){.hc-phone .hc-chat{height:600px}}
+.hcp{padding:9px;border-radius:36px;background:#16241B;box-shadow:0 30px 70px rgba(20,40,28,.4),inset 0 0 0 2px #2c3d31;height:min(660px,calc(100vh - 130px))}
+.hcp .hc-chat{height:100%}
+.hc-bar{padding:14px 16px 12px}
 </style>
 </head>
 <body>
@@ -1931,9 +1942,9 @@ function renderOrder(){
    '<section class="ho-hero"><div class="st" style="--i:0"><h1>'+t('ho_h')+'</h1><p class="ho-lede">'+t('ho_lede')+'</p>'+hoBig()+
      '<p class="ho-hrs"><span class="ho-dot'+(o?'':' shut')+'"></span><span><b>'+t(o?'open_now':'is_closed')+'</b> · '+t('h_main')+'</span></p></div>'+chat+'</section>'+
    '<section class="ho-sec st" style="--i:3"><h2>'+t('ho_how')+'</h2><p class="ho-sub">'+t('ho_how_s')+'</p><ol class="ho-trail">'+HO_THREAD+steps+'</ol></section>'+
-   '<section class="hc st" style="--i:4"><div class="hc-main"><h2>'+t('ho_help')+'</h2><p class="ho-sub">'+t('hc_sub')+'</p>'+
+   '<section class="hc st" style="--i:4"><div class="hc-head"><h2>'+t('ho_help')+'</h2><p class="ho-sub">'+t('hc_sub')+'</p></div><div class="hc-grid"><div class="hc-phone">'+
      '<div class="hc-chat"><div class="hc-bar"><span class="hc-av">nf</span><span><b>'+t('hc_bot')+'</b><small>'+t('hc_bot_s')+'</small></span></div><div class="hc-body" aria-live="polite"></div><div class="hc-foot"></div></div></div>'+
-     '<aside class="hk"><h3>'+t('hk_h')+'</h3>'+know+'</aside></section>'+
+     '<aside class="hk"><h3>'+t('hk_h')+'</h3>'+know+'</aside></div></section>'+
    '<section class="ho-band st" style="--i:6"><div><h2>'+t('ho_ready')+'</h2><p>'+t('h_main')+'</p></div>'+hoBig()+'</section>';
   hcRender();
 }
