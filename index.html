@@ -1073,9 +1073,38 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
   .fnav .ft-t small{white-space:normal}
 }
 @media (min-width:1000px) and (min-height:600px){
-  #v-home .home-cards .c2 .bc-dots{display:none}
   #v-home .home-cards .c2 h2,#v-home .home-cards .c3 h2{white-space:nowrap}
 }
+
+/* ===== Home on PC: wider story; Fabric catalogue, How to order, Visit us stacked on the right ===== */
+@media (min-width:1000px) and (min-height:600px){
+  #v-home:not([hidden]){grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important}
+  #v-home .home-cards{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)!important;gap:16px}
+  #v-home .home-cards .c1{grid-column:1;grid-row:1}
+  #v-home .home-cards .c2{grid-column:1;grid-row:2}
+  #v-home .home-cards .c3{grid-column:1;grid-row:3}
+  #v-home .home-cards .c2 p,#v-home .home-cards .c3 p{font-size:14.5px}
+  #v-home .story-t{padding:44px 52px 48px!important}
+  #v-home .story-p{font-size:clamp(15.5px,min(1.2vw,2.3vh),18px)}
+}
+/* ===== Top-bar WhatsApp: real WhatsApp green so it stands out on the dark bar ===== */
+.top-wa{background:#25D366!important;color:#06361C!important;border:0!important;box-shadow:0 6px 16px rgba(37,211,102,.35),inset 0 -2px 0 rgba(0,0,0,.12);font-weight:800}
+.top-wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.top-wa svg{fill:currentColor}
+/* ===== Floating WhatsApp button (PC): bounces gently every few seconds ===== */
+.wa-fab{display:none}
+@media (min-width:760px){
+  .wa-fab{position:fixed;right:26px;bottom:26px;z-index:60;display:flex;align-items:center;gap:12px;text-decoration:none}
+  .wa-fab-b{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 12px 26px rgba(20,90,50,.35),inset 0 -3px 0 rgba(0,0,0,.12);animation:waHop 5s cubic-bezier(.3,1.4,.5,1) 3s infinite}
+  .wa-fab-b svg{width:32px;height:32px;fill:#fff}
+  .wa-fab-b::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;opacity:0;animation:waRing 5s ease-out 3s infinite}
+  .wa-fab-l{padding:9px 14px;border-radius:12px;background:#fff;color:var(--brand);font-weight:700;font-size:14.5px;box-shadow:0 8px 22px rgba(30,42,34,.16);white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .3s var(--spring);pointer-events:none}
+  .wa-fab:hover .wa-fab-l,.wa-fab:focus-visible .wa-fab-l{opacity:1;transform:none}
+  .wa-fab:hover .wa-fab-b{animation-play-state:paused;filter:brightness(1.05)}
+}
+@keyframes waHop{0%,84%,100%{transform:translateY(0)}88%{transform:translateY(-12px)}92%{transform:translateY(0)}95%{transform:translateY(-5px)}98%{transform:translateY(0)}}
+@keyframes waRing{0%,84%{opacity:0;transform:scale(1)}88%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+@media (prefers-reduced-motion:reduce){.wa-fab-b,.wa-fab-b::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1097,6 +1126,8 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
   </div>
   <a class="btn btn-wa top-wa" id="topWa" target="_blank" rel="noopener" href="https://wa.me/60197338888" aria-label="WhatsApp"><svg class="wa-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>WhatsApp</a>
 </div></header>
+<a class="wa-fab" id="waFab" target="_blank" rel="noopener" href="https://wa.me/60197338888" aria-label="WhatsApp"><span class="wa-fab-l" id="waFabL">Chat with us on WhatsApp</span><span class="wa-fab-b"><svg class="wa-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg></span></a>
+
 
 
 
@@ -1266,6 +1297,7 @@ var L = {
  cu_link:['Looking for another colour? We can custom-make any colour and specification to suit your needs.','Mencari warna lain? Kami boleh hasilkan sebarang warna dan spesifikasi mengikut keperluan anda.','找不到想要的颜色？任何颜色与规格，我们都可按您的需求定制。'],
  waze_s:['Waze','Waze','Waze'],
  maps_s:['Google Maps','Google Maps','Google 地图'],
+ fab_l:['Chat with us on WhatsApp','Sembang dengan kami di WhatsApp','WhatsApp 和我们聊聊'],
  m_gen:["I'd like to ask about your fabrics.",'Saya ingin bertanya tentang kain anda.','我想咨询布料。'],
  m_fab:["I'm interested in {f}, {c}. Quantity: ___ metres.",'Saya berminat dengan {f}, {c}. Kuantiti: ___ meter.','我对 {f}（{c}）感兴趣。数量：___ 米。'],
  m_order:["I'd like to place an order. Fabric: ___ Colour: ___ Metres: ___ Deliver to: ___",'Saya ingin membuat tempahan. Kain: ___ Warna: ___ Meter: ___ Hantar ke: ___','我想下单。布料：___ 颜色：___ 米数：___ 送货地点：___']
@@ -1758,7 +1790,7 @@ function applyLayout(){
 function renderChrome(){
   markStory();
   $$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'));});
-  $('#topWa').href=wa(t('m_gen'));$('#dockWa').href=wa(t('m_gen'));
+  $('#topWa').href=wa(t('m_gen'));$('#waFab').href=wa(t('m_gen'));$('#waFabL').textContent=t('fab_l');$('#dockWa').href=wa(t('m_gen'));
   $('#foot').innerHTML='<b>Nufabric Textiles Sdn. Bhd. (886231-W)</b><span>'+ADDR+'</span><span>'+t('hours_short')+'</span><span>+60 19-733 8888</span><span>nufabric.textiles@gmail.com</span>';
 }
 
