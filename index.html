@@ -1199,6 +1199,22 @@ html[lang=zh-Hans] .story-t h2{word-break:keep-all}
 .hk-band .ho-bb{min-height:58px;padding:9px 18px 9px 10px;justify-content:center;text-align:left}
 .hk-band .ho-bb b{font-size:17px}
 @media (max-width:420px){.hk-band .ho-big{grid-template-columns:1fr!important;width:100%}}
+
+/* ===== glass only (no colour spots); green glass Ready to order; centred beside the phone ===== */
+.hk::before{display:none!important}
+@media (min-width:1000px){.hc-grid{align-items:center!important}}
+.hk-band{background:linear-gradient(140deg,rgba(43,112,72,.86),rgba(24,76,46,.80) 55%,rgba(18,62,37,.86))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.38);position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),0 16px 34px rgba(20,60,36,.22)!important}
+.hk-band::before{content:"";position:absolute;inset:0 0 auto 0;height:55%;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0))}
+.hk-band>*{position:relative}
+.hk-band .ho-bb{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.14)!important}
+.hk-band .ho-wa{background:linear-gradient(135deg,rgba(64,196,120,.55),rgba(37,160,90,.40))!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff}
+.hk-band .ho-call{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06))!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff}
+.hk-band .ho-ic{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.hk-band .ho-bb:hover{filter:brightness(1.08)}
 </style>
 </head>
 <body>
